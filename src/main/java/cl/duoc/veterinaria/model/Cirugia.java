@@ -1,12 +1,8 @@
 package cl.duoc.veterinaria.model;
 
-import model.Atencion;
-import model.ConSeguimiento;
-import model.Mascota;
-
 public class Cirugia extends Atencion implements ConSeguimiento {
 
-    public static final String TIPO = "Ciguria";
+    public static final String TIPO = "Cirugía";
     public static final String PREFIJO = "CI";
 
     public static final String ESTERILIZACION = "Esterilización";
@@ -23,6 +19,13 @@ public class Cirugia extends Atencion implements ConSeguimiento {
 
     private String tipoCirugia;
     private double pesoKg;
+
+    public Cirugia(String codigo, int dia, int mes, int anio, String veterinario, Mascota mascota, String observacion,
+                   String tipoCirugia, double pesoKg) {
+        super(codigo, dia, mes, anio, veterinario, mascota, observacion);
+        setTipoCirugia(tipoCirugia);
+        setPesoKg(pesoKg);
+    }
 
     public Cirugia(String codigo, int dia, int mes, int anio, String veterinario, Mascota mascota, String observacion,
                    String estado, String tipoCirugia, double pesoKg) {
