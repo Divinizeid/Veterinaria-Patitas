@@ -4,7 +4,7 @@ import java.util.Locale;
 
 public abstract class Atencion {
     public static final String AGENDADA = "Agendada";
-    public static final String EN_ATENCION = "En atencion";
+    public static final String EN_ATENCION = "En atención";
     public static final String ATENDIDA = "Atendida";
     public static final String PAGADA = "Pagada";
 
@@ -194,7 +194,7 @@ public abstract class Atencion {
         }
         return texto;
     }
-    public static String pesos(double monto) {return String.format(LOCALE_CL,"$,.0f", monto);}
+    public static String pesos(double monto) {return String.format(LOCALE_CL,"$%,.0f", monto);}
 
     @Override
     public String toString() {
