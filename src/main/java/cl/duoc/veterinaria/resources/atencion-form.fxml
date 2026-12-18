@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="560" spacing="10" style="-fx-background-color: CAE6D7;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.veterinaria.controller.AtencionFormController">
+    <padding>
+        <Insets bottom="16" left="16" right="16" top="16" />
+    </padding>
+
+    <Label text="Datos de la atención" />
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="140" />
+            <ColumnConstraints hgrow="ALWAYS" />
+        </columnConstraints>
+        <Label text="Tipo" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <ComboBox fx:id="cbTipo" maxWidth="Infinity" promptText="Seleccione" style="-fx-background-color: ADC4BC;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Código" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <HBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <TextField fx:id="txtCodigo" prefWidth="140" promptText="Ej: CO-1001" />
+            <Label fx:id="lblFormatoCodigo">
+                <padding>
+                    <Insets top="4" />
+                </padding>
+            </Label>
+        </HBox>
+
+        <Label text="Fecha (día/mes/año)" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <HBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <TextField fx:id="txtDia" prefWidth="60" promptText="Día" />
+            <TextField fx:id="txtMes" prefWidth="60" promptText="Mes" />
+            <TextField fx:id="txtAnio" prefWidth="80" promptText="Año" />
+        </HBox>
+
+        <Label text="Veterinario" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <TextField fx:id="txtVeterinario" promptText="Nombre del veterinario a cargo" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <Label text="Mascota" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+        <HBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="4">
+            <ComboBox fx:id="cbMascota" maxWidth="Infinity" promptText="Seleccione (nombre – tutor)" style="-fx-background-color: ADC4BC;" HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnNuevaMascota" onAction="#onNuevaMascota" style="-fx-background-color: ADC4BC;" text="Nueva mascota" />
+        </HBox>
+
+        <Label text="Observación" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+        <TextField fx:id="txtObservacion" promptText="Opcional (máx. 200 caracteres)" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+        <Label text="Estado" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+        <Label fx:id="lblEstado" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
+    </GridPane>
+
+    <Separator />
+    <Label text="Datos de la consulta" />
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="110" />
+            <ColumnConstraints hgrow="ALWAYS" />
+        </columnConstraints>
+        <Label text="Motivo" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <ComboBox fx:id="cbMotivo" maxWidth="Infinity" promptText="Seleccione" style="-fx-background-color: ADC4BC;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+        <Label text="Duración (min)" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="txtDuracion" promptText="15 a 60" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
+    </GridPane>
+
+    <Separator />
+    <Label text="Datos de la vacunación" />
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="110" />
+            <ColumnConstraints hgrow="ALWAYS" />
+        </columnConstraints>
+        <Label text="Vacuna" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <ComboBox fx:id="cbVacuna" maxWidth="Infinity" promptText="Seleccione" style="-fx-background-color: ADC4BC;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+        <Label text="N° de dosis" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="txtDosis" promptText="1 a 3" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
+    </GridPane>
+
+    <Separator />
+    <Label text="Datos de la cirugía" />
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="110" />
+            <ColumnConstraints hgrow="ALWAYS" />
+        </columnConstraints>
+        <Label text="Tipo de cirugía" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <ComboBox fx:id="cbTipoCirugia" maxWidth="Infinity" promptText="Seleccione" style="-fx-background-color: ADC4BC;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+        <Label text="Peso (kg)" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="txtPeso" promptText="0,5 a 80" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
+    </GridPane>
+
+    <Separator />
+    <HBox spacing="8">
+        <Button fx:id="btnGuardar" defaultButton="true" onAction="#onGuardar" prefWidth="110" style="-fx-background-color: 4D9471;" text="Guardar" />
+        <Button fx:id="btnCancelar" onAction="#onCancelar" style="-fx-background-color: 4D9471;" text="Cancelar" />
+    </HBox>
+</VBox>
