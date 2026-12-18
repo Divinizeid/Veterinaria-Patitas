@@ -8,7 +8,7 @@ public class Mascota {
 
     public static final int EDAD_MINIMA = 0;
     public static final int EDAD_MAXIMA = 30;
-    public static final String PREFIJO_TELEFONO = "569";
+    public static final String PREFIJO_TELEFONO = "+569";
 
     private int id;
     private String nombre;
