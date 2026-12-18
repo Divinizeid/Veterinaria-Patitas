@@ -1,9 +1,5 @@
 package cl.duoc.veterinaria.model;
 
-import model.Atencion;
-import model.ConSeguimiento;
-import model.Mascota;
-
 public class Vacunacion extends Atencion implements ConSeguimiento {
     public static final String TIPO = "Vacunación";
     public static final String PREFIJO = "VA";
@@ -86,5 +82,3 @@ public class Vacunacion extends Atencion implements ConSeguimiento {
         return sumarDias(21);
     }
 }
-
-
